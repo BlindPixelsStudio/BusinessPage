@@ -6,6 +6,12 @@ import Footer from "../components/Footer.astro";
 
 const isNativeStoreLink = (href: string) =>
 	href.includes("play.google.com") || href.includes("apps.apple.com");
+const appInitials = (title: string) => {
+	const words = title.trim().split(/\s+/);
+	return (words.length > 1 ? words.map((word) => word[0]).join("") : title.slice(0, 2))
+		.slice(0, 2)
+		.toUpperCase();
+};
 ---
 
 <!DOCTYPE html>
@@ -81,7 +87,7 @@ const isNativeStoreLink = (href: string) =>
 								{app.icon ? (
 									<img class="app-card__icon" src={app.icon} alt="" width="56" height="56" loading="lazy" />
 								) : (
-									<span class="app-card__icon app-card__icon--fallback" aria-hidden="true">RR</span>
+									<span class="app-card__icon app-card__icon--fallback" aria-hidden="true">{appInitials(app.title)}</span>
 								)}
 								<div class="app-card__heading-copy">
 									<div class="app-card__meta">

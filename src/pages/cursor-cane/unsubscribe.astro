@@ -1,0 +1,79 @@
+---
+import "../../styles/global.css";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import { UNSUBSCRIBE_TOKEN_PATTERN, unsubscribeCursorCaneEmail } from "../../lib/server/data-access";
+
+export const prerender = false;
+Astro.response.headers.set("Cache-Control", "no-store");
+Astro.response.headers.set("Referrer-Policy", "no-referrer");
+Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+let token = Astro.url.searchParams.get("token") ?? "";
+let error = "";
+let unsubscribed = false;
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const value = form.get("token");
+  token = typeof value === "string" ? value : "";
+}
+if (!UNSUBSCRIBE_TOKEN_PATTERN.test(token)) {
+  error = "This unsubscribe link is invalid. Please use the link in your email or contact us.";
+  Astro.response.status = 400;
+} else if (Astro.request.method === "POST") {
+  try {
+    unsubscribed = await unsubscribeCursorCaneEmail(token);
+    if (!unsubscribed) {
+      error = "This unsubscribe link was not found. Please use the link in your email or contact us.";
+      Astro.response.status = 404;
+    }
+  } catch {
+    console.error("Cursor Cane unsubscribe database operation failed.");
+    error = "We couldn't unsubscribe you right now. Please try again or contact us.";
+    Astro.response.status = 503;
+  }
+}
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Unsubscribe from Cursor Cane emails – Blind Pixels Studio</title>
+  </head>
+  <body class="page">
+    <Nav />
+    <main id="main-content" tabindex="-1" aria-labelledby="unsubscribe-heading">
+      <section>
+        <h1 id="unsubscribe-heading">{unsubscribed ? "You've been unsubscribed." : "Unsubscribe from Cursor Cane emails"}</h1>
+        {unsubscribed ? (
+          <p role="status">You won't receive any more Cursor Cane waitlist emails.</p>
+        ) : (
+          <>
+            <p>Remove yourself from Cursor Cane launch updates. No account or login is needed.</p>
+            {error && <p role="alert">{error}</p>}
+            {UNSUBSCRIBE_TOKEN_PATTERN.test(token) && (
+              <form action="/cursor-cane/unsubscribe" method="post">
+                <input type="hidden" name="token" value={token} />
+                <button type="submit">Unsubscribe</button>
+              </form>
+            )}
+          </>
+        )}
+        <p><a href="/contact">Contact us</a> | <a href="/">Explore our apps</a></p>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  main { width: min(720px, 100% - 3rem); margin: 0 auto; padding: 3.5rem 0 5rem; }
+  section { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #64748b; border-radius: 16px; background: #0f172a; }
+  h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.2; margin-top: 0; }
+  p, button { font-size: 1.125rem; line-height: 1.6; }
+  a { color: #a5f3fc; text-decoration: underline; }
+  button { background: #e06000; color: #111827; padding: 0.75rem 1.5rem; border: 2px solid transparent; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  [role="alert"] { color: #fecaca; }
+</style>

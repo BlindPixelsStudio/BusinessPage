@@ -1,5 +1,18 @@
 [
   {
+    "id": "cursor-cane",
+    "title": "Cursor Cane",
+    "icon": null,
+    "tagline": "See every button and link on your screen at a glance.",
+    "platform": "Windows",
+    "status": "Coming soon",
+    "comingSoon": false,
+    "primary": {
+      "href": "/cursor-cane",
+      "label": "Join the waitlist"
+    }
+  },
+  {
     "id": "whencanweplay",
     "title": "When Can We Play?",
     "icon": "/Assets/app-whencanweplay.png",
