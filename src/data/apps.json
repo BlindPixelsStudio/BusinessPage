@@ -51,29 +51,16 @@
     }
   },
   {
-    "id": "rifframp",
-    "title": "RiffRamp",
-    "icon": null,
-    "tagline": "A riff-practice webapp focused on short musical passages, repetition quality, timing feedback, and measurable progress.",
-    "platform": "Web",
-    "status": "Coming soon",
-    "comingSoon": false,
-    "primary": {
-      "href": "/rifframp",
-      "label": "Learn about RiffRamp"
-    }
-  },
-  {
     "id": "video-cursor-tracker",
     "title": "Video Cursor Tracker",
     "icon": "/Assets/app-video-cursor-tracker.png",
-    "tagline": "Highlight cursors in recorded videos.",
-    "platform": "Web",
-    "status": "Beta",
+    "tagline": "Puts a bright halo on the cursor inside web videos and tutorials. Free, with optional Plus.",
+    "platform": "Chrome",
+    "status": "Live",
     "comingSoon": false,
     "primary": {
-      "href": "https://chromewebstore.google.com/detail/video-cursor-tracker/nhpcfocchlmbnpaplidmdhcejjjmjdoc?authuser=4&hl=en",
-      "label": "Go to Chrome Web Store"
+      "href": "https://chromewebstore.google.com/detail/video-cursor-tracker/nhpcfocchlmbnpaplidmdhcejjjmjdoc",
+      "label": "Add to Chrome, free"
     },
     "tertiary": {
       "href": "/video-cursor-tracker",
@@ -86,15 +73,24 @@
     "icon": "/Assets/app-there-it-is.png",
     "tagline": "Scan the floor to spot objects you may have dropped.",
     "platform": "iOS & Android",
-    "status": "Beta",
+    "status": "In development",
     "comingSoon": false,
     "primary": {
-      "href": "/contact",
-      "label": "Join the beta"
-    },
-    "tertiary": {
       "href": "/there-it-is",
       "label": "Learn about There It Is!"
+    }
+  },
+  {
+    "id": "clear-skies",
+    "title": "Clear Skies",
+    "icon": null,
+    "tagline": "A shoot 'em up built for low vision, with bold shapes, early warnings and adjustable speed.",
+    "platform": "Game",
+    "status": "Coming soon",
+    "comingSoon": false,
+    "primary": {
+      "href": "/clear-skies",
+      "label": "Learn about Clear Skies"
     }
   }
 ]

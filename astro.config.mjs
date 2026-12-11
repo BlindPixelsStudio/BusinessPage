@@ -7,6 +7,10 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   output: 'server',
+  redirects: {
+    '/rifframp': '/',
+    '/privacy/rifframp': '/privacy',
+  },
   adapter: vercel(),
   integrations: [react()],
   vite: {

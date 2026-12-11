@@ -11,7 +11,7 @@ const currentYear = new Date().getFullYear();
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Privacy Policy - Video Cursor Tracker | Blind Pixels Studio</title>
-		<meta name="description" content="Privacy policy for Video Cursor Tracker desktop app by Blind Pixels Studio." />
+		<meta name="description" content="Privacy policy for the Video Cursor Tracker browser extension by Blind Pixels Studio." />
 	</head>
 	<body class="page">
 		<Nav />
@@ -19,108 +19,83 @@ const currentYear = new Date().getFullYear();
 			<main id="main-content" tabindex="-1">
 				<header class="page-header">
 					<h1>Privacy Policy</h1>
-					<p class="subtitle">Video Cursor Tracker</p>
+					<p class="subtitle">Video Cursor Tracker browser extension</p>
 				</header>
 
 				<section class="content-section">
-					<p class="last-updated">Last updated: November 17, {currentYear}</p>
+					<p class="last-updated">Last updated: December 11, 2026</p>
 
 					<h2>Overview</h2>
 					<p>
-						Video Cursor Tracker is a desktop application for Windows that highlights the cursor in videos, 
-						making it easier to see during tutorials, meetings, and recordings. We are committed to protecting 
-						your privacy and being transparent about our practices.
+						Video Cursor Tracker is a browser extension for Chrome that finds the mouse cursor inside web videos,
+						such as tutorials, online courses and screen recordings, and draws a clear halo around it. This policy
+						explains what the extension does and doesn't do with your data.
 					</p>
 
-					<h2>Information We Collect</h2>
-					<h3>Information We Don't Collect</h3>
+					<h2>Video stays on your device</h2>
 					<p>
-						<strong>Video Cursor Tracker does not collect, store, or transmit any personal information.</strong> The app:
+						<strong>Video Cursor Tracker processes video entirely on your device.</strong> It does not:
 					</p>
 					<ul>
-						<li>Does not require you to create an account</li>
-						<li>Does not collect your name, email, or contact information</li>
-						<li>Does not track your location</li>
-						<li>Does not access your camera, microphone, or files (except videos you explicitly open)</li>
-						<li>Does not collect device identifiers or advertising IDs</li>
-						<li>Does not send telemetry or usage data</li>
+						<li>Upload, record or save video frames</li>
+						<li>Record or send your viewing or browsing history</li>
+						<li>Show ads, or use analytics, telemetry or tracking</li>
+						<li>Require an account, or collect your name or email address</li>
 					</ul>
 
-					<h3>Video Processing</h3>
+					<h2>Settings</h2>
 					<p>
-						The app processes video files that you choose to open. All video processing happens locally on your 
-						Windows computer. Your videos and cursor tracking data:
-					</p>
-					<ul>
-						<li>Are processed entirely on your local machine</li>
-						<li>Are never uploaded to any server or cloud service</li>
-						<li>Remain under your complete control</li>
-					</ul>
-
-					<h3>File Access</h3>
-					<p>
-						Video Cursor Tracker only accesses video files that you explicitly select through the app's file picker. 
-						The app does not scan, access, or monitor any other files or folders on your computer.
+						Your settings, such as halo color, size and the sites you add, are stored in your browser
+						(Chrome extension storage) and are never sent to us or anyone else. If you use settings backup, the
+						exported file stays wherever you save it, and it never contains a licence key.
 					</p>
 
-					<h2>Third-Party Services</h2>
+					<h2>Optional purchase: Video Cursor Tracker Plus</h2>
 					<p>
-						Video Cursor Tracker does not integrate with any third-party analytics, advertising, or tracking services. 
-						The app operates completely offline and independently on your computer.
+						The core features are free. Video Cursor Tracker Plus is an optional one-time purchase sold by our
+						merchant of record, Polar (<a href="https://polar.sh" target="_blank" rel="noopener noreferrer">polar.sh<span class="sr-only"> (opens in a new tab)</span></a>).
+						Checkout happens on Polar's website. Polar processes your payment and billing details under its own
+						privacy policy, and we never see your card details.
 					</p>
 
-					<h2>Internet Connectivity</h2>
+					<h2>Licence checks</h2>
 					<p>
-						Video Cursor Tracker does not require an internet connection to function. The app may check for updates 
-						when an internet connection is available, but no personal or usage data is transmitted during this process.
+						If you enter a licence key, the extension sends it to Polar's licence API to activate and validate it,
+						about once a day. Along with the key it sends the activation ID and a fixed label,
+						"Video Cursor Tracker (browser extension)". Nothing about your browsing or videos is included.
 					</p>
-
-					<h2>Data Security</h2>
 					<p>
-						Since no data leaves your computer, your information remains secure on your Windows device. We recommend 
-						following standard security practices:
+						The extension stores the key, the activation ID and the result of the last check in your browser so it
+						can check again later. It never puts the key in logs or settings exports. Organization licence keys are
+						checked offline and are never sent anywhere. Without a licence key, the extension doesn't contact any
+						server.
 					</p>
-					<ul>
-						<li>Keep your Windows operating system updated</li>
-						<li>Use antivirus software</li>
-						<li>Protect your computer with a password</li>
-						<li>Be cautious about where you download the app from (always use official sources)</li>
-					</ul>
 
 					<h2>Permissions</h2>
-					<p>
-						Video Cursor Tracker may request the following Windows permissions:
-					</p>
 					<ul>
-						<li><strong>File system access:</strong> To read video files you select and save processed videos</li>
-						<li><strong>Video decoding:</strong> To analyze and process video frames</li>
+						<li><strong>Access to supported video sites:</strong> to find the cursor in videos on those sites. You can add other sites yourself, and Chrome asks your permission for each one.</li>
+						<li><strong>Storage:</strong> to save your settings in your browser.</li>
+						<li><strong>Scripting and active tab:</strong> to draw the halo on the page you're watching when you turn it on.</li>
+						<li><strong>api.polar.sh:</strong> only for the optional licence checks described above.</li>
 					</ul>
+
+					<h2>Sharing</h2>
 					<p>
-						These permissions are used solely for the app's core functionality and not for data collection.
+						The only party that receives any data is Polar, and only for the licence checks above. We do not sell
+						data or use it for any other purpose. Video Cursor Tracker complies with the Chrome Web Store User Data
+						Policy, including the Limited Use requirements.
 					</p>
 
-					<h2>Updates</h2>
+					<h2>Children's privacy</h2>
 					<p>
-						The app may check for updates to provide bug fixes and new features. Update checks do not transmit 
-						any personal or usage information. You can disable automatic update checks in the app settings if you prefer.
+						Video Cursor Tracker does not knowingly collect personal information from anyone, including children
+						under 13.
 					</p>
 
-					<h2>Children's Privacy</h2>
+					<h2>Changes to this policy</h2>
 					<p>
-						Video Cursor Tracker does not knowingly collect information from anyone, including children under 13. 
-						The app is safe for all ages as it does not collect or transmit any personal data.
-					</p>
-
-					<h2>Changes to This Policy</h2>
-					<p>
-						If we make changes to this privacy policy, we will update the "Last updated" date at the top of this page. 
-						Significant changes will be communicated through the app's update notes or on our website.
-					</p>
-
-					<h2>Open Source</h2>
-					<p>
-						Video Cursor Tracker's source code may be available for review. You can verify our privacy claims by 
-						examining the code yourself or having a trusted developer review it.
+						If this policy changes, we'll update the date at the top of this page and mention significant changes in
+						the extension's release notes.
 					</p>
 
 					<h2>Contact Us</h2>

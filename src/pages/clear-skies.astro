@@ -1,0 +1,160 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+const pageTitle = "Clear Skies – Coming soon – Blind Pixels Studio";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta
+      name="description"
+      content="Clear Skies is a shoot 'em up built for low vision, with bold shapes, early warnings, sound cues and adjustable speed. Coming soon from Blind Pixels Studio."
+    />
+  </head>
+
+  <body class="page">
+    <Nav />
+    <main id="main-content" class="detail layout" aria-labelledby="clear-skies-heading" tabindex="-1">
+      <header class="detail__header">
+        <p class="detail__eyebrow">Game · Coming soon</p>
+        <h1 id="clear-skies-heading">Clear Skies</h1>
+        <p class="detail__lede">
+          A shoot 'em up built for low vision. Fly through 12 stages of bold, high-contrast enemies, with
+          a warning before every shot so you always get a fair chance to dodge.
+        </p>
+      </header>
+
+      <div class="detail__media">
+        <figure class="detail__shot">
+          <img
+            src="/Assets/clear-skies-gameplay.webp"
+            alt="Clear Skies gameplay: a glowing blue arrow-shaped ship at the bottom fires twin shots up a dark grid toward green triangle enemies and pink round bullets."
+            width="575"
+            height="1031"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <section class="detail__section detail__section--first">
+          <h2>Made to be seen</h2>
+          <ul>
+            <li>Enemies and bullets differ by shape, not just color, and every bullet has a bright outline.</li>
+            <li>Before an enemy fires, a ring or line shows where the shot will go, with a sound cue from that side.</li>
+            <li>Vision profiles for central vision loss, side vision loss, light sensitivity and high contrast.</li>
+            <li>Slow the game down, make bullets or your ship bigger, and give yourself more warning time.</li>
+            <li>Optional help: aim assist, auto-bomb and extra lives, with no penalty for using them.</li>
+            <li>Play with touch, a mouse or the arrow keys.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="detail__section">
+        <h2>When can I play?</h2>
+        <p>
+          Clear Skies is still being finished. If you'd like to hear when it's ready, or help test it,
+          <a href="/contact">get in touch</a>.
+        </p>
+      </section>
+    </main>
+    <Footer />
+  </body>
+
+  <style lang="css">
+    .layout {
+      width: min(960px, 100% - 3rem);
+      margin: 0 auto;
+      padding: 3.5rem 0 4rem;
+    }
+
+    .detail__header h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 4vw, 2.8rem);
+    }
+
+    .detail__eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      color: rgba(191, 219, 254, 0.8);
+      margin-bottom: 0.75rem;
+    }
+
+    .detail__lede {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: rgba(226, 232, 255, 0.86);
+    }
+
+    .detail__media {
+      display: grid;
+      grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+      margin-top: 2.5rem;
+    }
+
+    .detail__shot {
+      margin: 0;
+    }
+
+    .detail__shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px;
+    }
+
+    .detail__section {
+      margin-top: 2.5rem;
+    }
+
+    .detail__section--first {
+      margin-top: 0;
+    }
+
+    .detail__section h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.3rem;
+    }
+
+    .detail__section p,
+    .detail__section li {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(226, 232, 255, 0.9);
+    }
+
+    .detail__section li + li {
+      margin-top: 0.4rem;
+    }
+
+    .detail__section ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    @media (max-width: 640px) {
+      .detail__media {
+        grid-template-columns: 1fr;
+      }
+
+      .detail__shot {
+        max-width: 240px;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .detail__shot img {
+        border-color: CanvasText;
+      }
+    }
+  </style>
+</html>

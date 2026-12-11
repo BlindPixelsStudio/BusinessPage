@@ -13,40 +13,64 @@ const pageTitle = "Video Cursor Tracker – Blind Pixels Studio";
     <title>{pageTitle}</title>
     <meta
       name="description"
-      content="Video Cursor Tracker is an accessibility browser extension that helps people with low vision follow cursors in screen-shares and videos."
+      content="Video Cursor Tracker is a free Chrome extension that finds the cursor inside web videos and puts a bright halo around it, for people with low vision."
     />
   </head>
   <body class="page">
     <Nav />
     <main id="main-content" class="detail layout" aria-labelledby="video-cursor-tracker-heading" tabindex="-1">
       <header class="detail__header">
-        <p class="detail__eyebrow">Browser Extension</p>
+        <p class="detail__eyebrow">Chrome extension · Version 2.0</p>
         <h1 id="video-cursor-tracker-heading">Video Cursor Tracker</h1>
         <p class="detail__lede">
-          An accessibility extension that helps people with low vision follow cursors in
-          embedded web videos.
+          Lost the mouse pointer in a tutorial, screen recording or online course again? Video Cursor
+          Tracker finds the cursor inside the video itself and puts a bright halo around it, so you can
+          follow every click.
         </p>
       </header>
       <section class="detail__section">
         <h2>Who it's for</h2>
         <p>
-          Video Cursor Tracker is for anyone who struggles to see the mouse cursor in web video tutorials—especially people with
-          low vision or attention challenges.
+          I'm a developer with low vision, and I built this because I kept losing the tiny cursor in the
+          tutorials I was learning from. It's for anyone with low vision, anyone watching on a small
+          screen, and anyone who gets lost in fast demos. It highlights the cursor that appears in the
+          video, not your own mouse pointer.
         </p>
       </section>
       <section class="detail__section">
-        <h2>What it does</h2>
+        <h2>Free, with no limits</h2>
         <ul>
-          <li>Highlights the cursor with high-contrast visuals.</li>
-          <li>Makes it easier to track mouse movement in web videos.</li>
-          <li>Reduces eye strain by avoiding constant searching for the cursor.</li>
+          <li>Smart mode: a cursor detector that runs on your own computer, with Classic mode for any computer.</li>
+          <li>Halo size, color, shape and opacity, plus an optional cursor trail.</li>
+          <li>Audio cues and a keyboard shortcut (Alt+Shift+K).</li>
+          <li>Works on YouTube and other popular video and course sites, and on any site you add.</li>
+          <li>No account, no ads, no analytics. Video never leaves your device.</li>
         </ul>
       </section>
       <section class="detail__section">
-        <h2>Get the Web Extension</h2>
+        <h2>Optional: Video Cursor Tracker Plus</h2>
         <p>
-          <a href="https://chromewebstore.google.com/detail/video-cursor-tracker/nhpcfocchlmbnpaplidmdhcejjjmjdoc?authuser=4&hl=en" target="_blank" rel="noopener noreferrer">Chrome Web Store<span class="sr-only"> (opens in a new tab)</span></a>
+          Plus is a one-time purchase that supports development and adds conveniences. It doesn't
+          change how well the cursor is found.
         </p>
+        <ul>
+          <li>Saved looks: name your favorite halo looks and switch between them.</li>
+          <li>Automatic looks for each website.</li>
+          <li>Settings backup: export and import your settings.</li>
+          <li>Custom colors, more shapes, halo styles, glow and a larger halo.</li>
+        </ul>
+        <p>
+          Plus is $24.99 one-time, with an introductory price of $19.99. One licence key works in up to 5
+          browsers. Payment is handled by Polar, and there's no subscription. Schools and employers can
+          <a href="/contact">ask for a licence quote</a>.
+        </p>
+      </section>
+      <section class="detail__section">
+        <h2>Get the extension</h2>
+        <p>
+          <a href="https://chromewebstore.google.com/detail/video-cursor-tracker/nhpcfocchlmbnpaplidmdhcejjjmjdoc" class="detail__cta" target="_blank" rel="noopener noreferrer">Add to Chrome, free<span class="sr-only"> (opens the Chrome Web Store in a new tab)</span></a>
+        </p>
+        <p>Read the <a href="/privacy/video-cursor-tracker">Video Cursor Tracker privacy policy</a>.</p>
       </section>
     </main>
     <Footer />
@@ -97,6 +121,22 @@ const pageTitle = "Video Cursor Tracker – Blind Pixels Studio";
     .detail__section ul {
       margin: 0;
       padding-left: 1.2rem;
+    }
+    .detail__cta {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      background: #2563eb;
+      color: #fff;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .detail__cta:hover,
+    .detail__cta:focus {
+      background: #1d4ed8;
     }
   </style>
 </html>

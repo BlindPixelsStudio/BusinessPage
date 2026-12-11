@@ -13,7 +13,7 @@ const pageTitle = "See My Eyes – Blind Pixels Studio";
     <title>{pageTitle}</title>
     <meta
       name="description"
-      content="See My Eyes is an educational iOS app that simulates real eye conditions using your live camera feed — all processed entirely on-device."
+      content="See My Eyes is an educational app for iPhone and Android that simulates real eye conditions using your live camera feed — all processed entirely on-device."
     />
   </head>
 
@@ -25,7 +25,7 @@ const pageTitle = "See My Eyes – Blind Pixels Studio";
         <p class="detail__eyebrow">App</p>
         <h1 id="see-my-eyes-heading">See My Eyes</h1>
         <p class="detail__lede">
-          See My Eyes is an educational iOS app that simulates how different
+          See My Eyes is an educational app for iPhone and Android that simulates how different
           eye conditions affect vision, using your live camera feed, processed
           entirely on-device.
         </p>
@@ -59,9 +59,12 @@ const pageTitle = "See My Eyes – Blind Pixels Studio";
       <section class="detail__section">
         <h2>Get the app</h2>
         <p>
-          Available now on the App Store.
+          Available now on the App Store and Google Play.
         </p>
-        <a href="https://apps.apple.com/us/app/see-my-eyes/id6755744773" class="detail__cta" target="_blank" rel="noopener noreferrer">Download on the App Store<span class="sr-only"> (opens in a new tab)</span></a>
+        <p class="detail__ctas">
+          <a href="https://apps.apple.com/us/app/see-my-eyes/id6755744773" class="detail__cta" target="_blank" rel="noopener noreferrer">Download on the App Store<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="https://play.google.com/store/apps/details?id=com.blindpixelsstudio.seemyeyes" class="detail__cta" target="_blank" rel="noopener noreferrer">Get it on Google Play<span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
       </section>
     </main>
     <Footer />
@@ -130,6 +133,13 @@ const pageTitle = "See My Eyes – Blind Pixels Studio";
     .detail__cta:hover,
     .detail__cta:focus {
       background: #1d4ed8;
+    }
+
+    .detail__ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 0;
     }
   </style>
 </html>

@@ -40,7 +40,7 @@ const appInitials = (title: string) => {
 					<p class="hero__eyebrow">Accessibility-first apps &amp; tools</p>
 					<h1 class="hero__title">I like to make apps and tools that help people with low vision. Like me.</h1>
 					<p class="hero__subtitle">
-						Built by a low-vision developer, for anyone who struggles to follow cursors, tiny UI, or dense rulebooks.
+						Built by a low-vision developer, for anyone who loses the mouse pointer, squints at tiny buttons, or wants games they can actually see.
 					</p>
 					<div class="hero__actions">
 						<a class="support-button" href="https://buymeacoffee.com/blindpixels" rel="noopener noreferrer" target="_blank">
@@ -50,7 +50,7 @@ const appInitials = (title: string) => {
 							<span class="support-button__label">Support the studio<span class="sr-only"> (opens in a new tab)</span></span>
 						</a>
 					</div>
-					<p class="hero__donation-note">Donations help fund free accessibility tools.</p>
+					<p class="hero__donation-note">Donations help keep the free versions of my tools free.</p>
 				</div>
 				<div class="hero__image">
 					<img src="/Assets/sideview.png" alt="Pixel art of a developer working at a desk with dual monitors." />
@@ -60,14 +60,13 @@ const appInitials = (title: string) => {
 				<div class="about__content">
 					<h2 id="about-heading">About the studio</h2>
 					<p>
-						Blind Pixels Studio is a one-person indie shop building accessibility-first software 
-						that makes digital experiences easier for everyone—especially low-vision users, educators, 
-						gamers, and remote teams.
+						Blind Pixels Studio is a one-person indie studio building accessibility-first software
+						for people with low vision, and for the teachers, families and teams who work alongside them.
 					</p>
 					<p>
-						Every tool I create is born from real frustrations: struggling to follow tiny cursors 
-						in screen-shares, squinting at complex board game rulebooks, or missing important details 
-						in recorded tutorials. We design small, focused solutions that solve real problems.
+						Every tool I make starts with a frustration I live with: losing the mouse pointer on my
+						own screen, losing the cursor in recorded tutorials, or hunting for buttons I can't see.
+						I build small, focused tools that fix one real problem well.
 					</p>
 
 				</div>
@@ -95,7 +94,7 @@ const appInitials = (title: string) => {
 										{app.status && (
 											<span class:list={["app-card__status", {
 												"app-card__status--beta": app.status === "Beta",
-												"app-card__status--planned": app.status === "Coming soon",
+												"app-card__status--planned": app.status === "Coming soon" || app.status === "In development",
 											}]}>{app.status}</span>
 										)}
 										{app.comingSoon && <span class="app-card__badge">Coming soon</span>}
@@ -149,13 +148,13 @@ const appInitials = (title: string) => {
 			<section id="support" class="support" aria-labelledby="support-heading">
 				<h2 id="support-heading">Support the studio</h2>
 				<p>
-					Your support helps keep our accessibility tools free and accessible to everyone who needs them. 
-					Donations fund hosting costs, development time, testing with real users, and shipping new features 
-					that make cursors, interfaces, and rules easier to see and understand.
+					Many of my tools have a free version, and the paid ones are one-time purchases with no
+					subscription. Donations help keep the free versions free, and pay for hosting, testing with
+					real low-vision users, and new features.
 				</p>
 				<p>
-					Every contribution—no matter the size—helps us continue building tools that make digital spaces 
-					more accessible for people with low vision, educators, gamers, and teams everywhere.
+					Every contribution, no matter the size, helps me keep building tools that make screens easier
+					to see for people with low vision.
 				</p>
 				<div class="support__actions">
 					<a class="support-cta" href="https://buymeacoffee.com/blindpixels" rel="noopener noreferrer" target="_blank">
