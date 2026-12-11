@@ -2,7 +2,36 @@
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
-import CursorCaneDemo from "../components/CursorCaneDemo.astro";
+
+const storeUrl = "https://apps.microsoft.com/detail/9MSTGHKTFP1P";
+
+const screenshots = [
+  {
+    src: "/Assets/cursor-cane/1-never-lose-your-pointer.webp",
+    caption: "Never lose your pointer",
+    alt: "A busy Excel spreadsheet with a bold yellow ring around the mouse pointer on the ribbon.",
+  },
+  {
+    src: "/Assets/cursor-cane/2-outlines-what-you-can-click.webp",
+    caption: "Outlines what you can click",
+    alt: "A web page where the buttons and links near the pointer have dark outlines drawn around them.",
+  },
+  {
+    src: "/Assets/cursor-cane/3-works-with-magnifier.webp",
+    caption: "Works with Windows Magnifier",
+    alt: "Windows Magnifier zoomed to 200 percent, with the cursor ring and button outlines still clear inside the magnified view.",
+  },
+  {
+    src: "/Assets/cursor-cane/4-make-it-yours.webp",
+    caption: "Make it yours: color, size, contrast",
+    alt: "Cursor Cane settings on the Cursor ring page, with a live preview, ring size, ring color, auto-contrast and opacity controls.",
+  },
+  {
+    src: "/Assets/cursor-cane/5-simple-settings.webp",
+    caption: "Simple settings that apply instantly",
+    alt: "Cursor Cane settings on the Highlighting page, with highlight color, auto-contrast, opacity, border width and fade controls.",
+  },
+];
 ---
 
 <!DOCTYPE html>
@@ -12,158 +41,182 @@ import CursorCaneDemo from "../components/CursorCaneDemo.astro";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Cursor Cane puts a colored border around every button, link, and clickable item on your screen."
+      content="Cursor Cane for Windows draws a bold ring around your mouse pointer and outlines the buttons and links near it. Now on the Microsoft Store with a 7-day free trial."
     />
-    <title>Cursor Cane – See every button on your screen</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cursor Cane – Never lose your mouse pointer" />
+    <meta
+      property="og:description"
+      content="A bold cursor ring and outlines around everything you can click, for people with low vision. Now on the Microsoft Store."
+    />
+    <meta property="og:image" content="https://blindpixelsstudio.com/Assets/cursor-cane/1-never-lose-your-pointer.webp" />
+    <meta property="og:url" content="https://blindpixelsstudio.com/cursor-cane" />
+    <title>Cursor Cane – Never lose your mouse pointer</title>
   </head>
   <body class="page">
     <Nav />
     <main id="main-content" class="cursor-cane" aria-labelledby="cursor-cane-heading" tabindex="-1">
       <div class="cursor-cane__container">
         <header class="cursor-cane__hero">
-          <p class="cursor-cane__eyebrow">Windows accessibility tool</p>
-          <h1 id="cursor-cane-heading">Stop hunting for buttons on your screen.</h1>
+          <p class="cursor-cane__eyebrow">Now on the Microsoft Store</p>
+          <h1 id="cursor-cane-heading">Never lose your mouse pointer again.</h1>
           <p class="cursor-cane__lede">
-            Cursor Cane puts a colored border around every button, link, and clickable item on your
-            screen — so you can spot them at once, in any Windows app.
+            Cursor Cane is a visual aid for Windows, made for people with low vision. It draws a bold,
+            high-contrast ring around your mouse pointer and outlines the buttons, links and controls
+            near it, so you can see where you are and what you can click.
           </p>
+          <div class="cursor-cane__cta">
+            <a class="cursor-cane__store" href={storeUrl} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#f25022" d="M2 2h9.5v9.5H2z" />
+                <path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z" />
+                <path fill="#00a4ef" d="M2 12.5h9.5V22H2z" />
+                <path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z" />
+              </svg>
+              Get it from Microsoft Store<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            <p class="cursor-cane__price">
+              Try it free for 7 days, then $9.99 one-time. Windows 10 and 11.
+            </p>
+          </div>
         </header>
 
-        <CursorCaneDemo />
+        <figure class="cursor-cane__video">
+          <video
+            controls
+            muted
+            playsinline
+            preload="metadata"
+            poster="/Assets/cursor-cane/cursor-cane-demo-poster.webp"
+            aria-describedby="cursor-cane-video-description"
+            width="1920"
+            height="1080"
+          >
+            <source src="/Assets/cursor-cane/cursor-cane-demo.mp4" type="video/mp4" />
+            <a href="/Assets/cursor-cane/cursor-cane-demo.mp4">Download the 15-second Cursor Cane demo video</a>
+          </video>
+          <figcaption id="cursor-cane-video-description">
+            15-second demo, no sound. As the mouse moves across a web page, a bold ring follows the
+            pointer and the buttons and links near it light up with outlines.
+          </figcaption>
+        </figure>
 
-        <section class="cursor-cane__features" aria-label="Cursor Cane features">
-          <article class="cursor-cane__feature">
-            <div class="cursor-cane__demo cursor-cane__demo--button" aria-hidden="true">
-              <span>Submit</span>
-            </div>
-            <h2>See every clickable element</h2>
-            <p>
-              A border appears around every button, link, and menu item on your screen. No more
-              guessing what you can click on — it's all visible at once.
-            </p>
-          </article>
-
+        <section class="cursor-cane__features" aria-labelledby="cursor-cane-features-heading">
+          <h2 id="cursor-cane-features-heading" class="sr-only">What Cursor Cane does</h2>
           <article class="cursor-cane__feature">
             <div class="cursor-cane__demo cursor-cane__demo--cursor" aria-hidden="true">
               <span></span>
             </div>
-            <h2>Always know where your cursor is</h2>
+            <h3>Always know where your cursor is</h3>
             <p>
-              A ring follows your cursor so you can find it instantly, without covering up labels
-              or text underneath.
+              A bold ring follows your pointer so you can find it instantly, without covering the
+              labels or text underneath.
+            </p>
+          </article>
+
+          <article class="cursor-cane__feature">
+            <div class="cursor-cane__demo cursor-cane__demo--button" aria-hidden="true">
+              <span>Submit</span>
+            </div>
+            <h3>See what you can click</h3>
+            <p>
+              Buttons, links and controls get a clear outline. Choose whether to outline what's under
+              the pointer, everything nearby, or everything in the window.
+            </p>
+          </article>
+
+          <article class="cursor-cane__feature">
+            <h3>Stays visible on any background</h3>
+            <p>
+              Auto-contrast switches colors so the ring and outlines stay visible on light and dark
+              screens. Cursor Cane follows Windows high contrast themes and text size.
+            </p>
+          </article>
+
+          <article class="cursor-cane__feature">
+            <h3>Works with the tools you already use</h3>
+            <p>
+              Use it alongside Windows Magnifier, ZoomText and screen readers, in Edge, Chrome,
+              Office, Teams, Zoom, File Explorer, Settings and more.
+            </p>
+          </article>
+
+          <article class="cursor-cane__feature">
+            <h3>Make it yours</h3>
+            <p>
+              Pick ring color, size and thickness, how far around the pointer to outline controls, and
+              whether outlines fade when the mouse rests. Changes apply instantly.
+            </p>
+          </article>
+
+          <article class="cursor-cane__feature">
+            <h3>Private by design</h3>
+            <p>
+              Cursor Cane runs entirely on your PC. It makes no network connections and collects no
+              personal data.
             </p>
           </article>
         </section>
 
-        <section class="cursor-cane__signup" aria-label="Join the Cursor Cane waitlist">
-          <form id="cursor-cane-waitlist" action="/api/cursor-cane/waitlist" method="post">
-            <label class="sr-only" for="waitlist-email">Email address</label>
-            <div class="cursor-cane__form-row">
-              <input
-                id="waitlist-email"
-                name="email"
-                type="email"
-                inputmode="email"
-                autocomplete="email"
-                autocapitalize="off"
-                spellcheck="false"
-                maxlength="254"
-                aria-describedby="waitlist-email-notice"
-                placeholder="you@example.com"
-                required
-              />
-              <button class="cursor-cane__submit" type="submit">Join the waitlist</button>
-            </div>
-            <p id="waitlist-email-notice" class="cursor-cane__terms">
-              We'll send a signup receipt with links to other Blind Pixels Studio apps, then notify
-              you when Cursor Cane is ready. No verification step is required. Unsubscribe at any
-              time using the link in your email. Read our <a href="/privacy">privacy policy</a>.
-            </p>
-          </form>
-          <p id="waitlist-error" class="cursor-cane__error" role="alert" hidden></p>
-          <div id="waitlist-success" class="cursor-cane__success" role="status" hidden>
-            <h2>You're on the list.</h2>
-            <p>We'll email you when Cursor Cane is ready to try.</p>
-            <p>A signup receipt is on its way. It includes other apps to explore and an unsubscribe link.</p>
-          </div>
-          <p id="waitlist-terms" class="cursor-cane__terms">
-            Joining is free. When Cursor Cane launches it will be $24.99 one-time, with a 7-day
-            free trial. Windows only. Currently in development.
+        <section class="cursor-cane__shots" aria-labelledby="cursor-cane-shots-heading">
+          <h2 id="cursor-cane-shots-heading">Screenshots</h2>
+          <ul class="cursor-cane__shot-list">
+            {screenshots.map((shot) => (
+              <li>
+                <figure>
+                  <a href={shot.src}>
+                    <img src={shot.src} alt={shot.alt} width="1600" height="900" loading="lazy" decoding="async" />
+                    <span class="sr-only"> (open full size)</span>
+                  </a>
+                  <figcaption>{shot.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="cursor-cane__details" aria-labelledby="cursor-cane-details-heading">
+          <h2 id="cursor-cane-details-heading">Good to know</h2>
+          <ul>
+            <li>
+              <strong>Shortcuts:</strong> <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd> turns the overlay on
+              or off, <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> switches the highlight area, and
+              <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> opens Settings.
+            </li>
+            <li>
+              <strong>Runs from the system tray</strong> and can start with Windows. Turn that off in
+              Settings.
+            </li>
+            <li>
+              <strong>Limits:</strong> Windows doesn't let Store apps draw over the Start menu, Alt+Tab,
+              the lock screen, sign-in prompts or apps running as administrator, so the ring and
+              outlines don't appear there.
+            </li>
+            <li>
+              <strong>Trial:</strong> the 7-day trial is tied to your Microsoft account. Buy it any
+              time from Settings &gt; About or the Store.
+            </li>
+          </ul>
+          <a class="cursor-cane__store" href={storeUrl} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#f25022" d="M2 2h9.5v9.5H2z" />
+              <path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z" />
+              <path fill="#00a4ef" d="M2 12.5h9.5V22H2z" />
+              <path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z" />
+            </svg>
+            Try Cursor Cane free<span class="sr-only"> on the Microsoft Store (opens in a new tab)</span>
+          </a>
+          <p class="cursor-cane__help">
+            Questions or found an app where it doesn't work? <a href="/contact">Contact me</a>.
           </p>
         </section>
       </div>
     </main>
     <Footer />
-
-    <script>
-      const form = document.querySelector<HTMLFormElement>("#cursor-cane-waitlist");
-      const emailInput = document.querySelector<HTMLInputElement>("#waitlist-email");
-      const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
-      const errorMessage = document.querySelector<HTMLParagraphElement>("#waitlist-error");
-      const successMessage = document.querySelector<HTMLDivElement>("#waitlist-success");
-      const terms = document.querySelector<HTMLParagraphElement>("#waitlist-terms");
-      const genericError = "Something went wrong. Please try again.";
-
-      if (form && emailInput && submitButton && errorMessage && successMessage && terms) {
-        form.addEventListener("submit", async (event) => {
-          event.preventDefault();
-          errorMessage.hidden = true;
-          errorMessage.textContent = "";
-          emailInput.disabled = true;
-          submitButton.disabled = true;
-          submitButton.textContent = "Joining…";
-
-          try {
-            const response = await fetch(form.action, {
-              method: "POST",
-              headers: { "content-type": "application/json" },
-              body: JSON.stringify({ email: emailInput.value.trim() }),
-            });
-            const responseBody: unknown = await response.json().catch(() => null);
-
-            if (response.ok) {
-              form.hidden = true;
-              terms.hidden = true;
-              successMessage.hidden = false;
-              return;
-            }
-
-            const alreadySignedUp =
-              response.status === 409 &&
-              typeof responseBody === "object" &&
-              responseBody !== null &&
-              "error" in responseBody &&
-              responseBody.error === "already_signed_up";
-            const receiptFailed =
-              response.status === 502 &&
-              typeof responseBody === "object" &&
-              responseBody !== null &&
-              "error" in responseBody &&
-              responseBody.error === "receipt_failed";
-            errorMessage.textContent = alreadySignedUp
-              ? "You are already on the waitlist."
-              : receiptFailed
-                ? "You're on the list, but we couldn't send your signup receipt. Please submit the same email again to retry."
-                : genericError;
-            errorMessage.hidden = false;
-          } catch (error) {
-            console.error("Cursor Cane waitlist submission failed.", error);
-            errorMessage.textContent = genericError;
-            errorMessage.hidden = false;
-          } finally {
-            if (!form.hidden) {
-              emailInput.disabled = false;
-              submitButton.disabled = false;
-              submitButton.textContent = "Join the waitlist";
-            }
-          }
-        });
-      }
-    </script>
   </body>
   <style>
     .cursor-cane {
-      width: min(960px, 100% - 3rem);
+      width: min(1040px, 100% - 3rem);
       margin: 0 auto;
       padding: 3.5rem 0 4rem;
     }
@@ -173,7 +226,7 @@ import CursorCaneDemo from "../components/CursorCaneDemo.astro";
     }
 
     .cursor-cane__hero {
-      max-width: 800px;
+      max-width: 820px;
     }
 
     .cursor-cane__eyebrow {
@@ -201,9 +254,75 @@ import CursorCaneDemo from "../components/CursorCaneDemo.astro";
       color: rgba(226, 232, 255, 0.9);
     }
 
+    .cursor-cane__cta {
+      margin-top: 1.75rem;
+    }
+
+    .cursor-cane__store {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 3.5rem;
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #e06000;
+      border-radius: 8px;
+      background: #e06000;
+      color: #111827;
+      font-size: 1.125rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .cursor-cane__store svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex: none;
+      padding: 0.15rem;
+      border-radius: 3px;
+      background: #fff;
+    }
+
+    .cursor-cane__store:hover,
+    .cursor-cane__store:focus-visible {
+      background: #f97316;
+      border-color: #f97316;
+    }
+
+    .cursor-cane__store:focus-visible {
+      outline: 3px solid #f8fafc;
+      outline-offset: 3px;
+    }
+
+    .cursor-cane__price {
+      margin: 0.75rem 0 0;
+      font-size: 1.125rem;
+      color: rgba(226, 232, 255, 0.9);
+    }
+
+    .cursor-cane__video {
+      margin: 2.5rem 0 0;
+    }
+
+    .cursor-cane__video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 8px;
+      background: #07090f;
+    }
+
+    .cursor-cane__video figcaption,
+    .cursor-cane__shot-list figcaption {
+      margin-top: 0.75rem;
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: rgba(226, 232, 255, 0.9);
+    }
+
     .cursor-cane__features {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.25rem;
       margin-top: 2.5rem;
     }
@@ -241,7 +360,6 @@ import CursorCaneDemo from "../components/CursorCaneDemo.astro";
       min-height: 3rem;
       padding: 0.5rem 1rem;
       border: 4px solid #00c8d2;
-      border-radius: 0;
       color: #f8fafc;
       font-size: 1.125rem;
       font-weight: 700;
@@ -252,7 +370,7 @@ import CursorCaneDemo from "../components/CursorCaneDemo.astro";
       height: 3.5rem;
       display: grid;
       place-items: center;
-      border: 4px solid #00c8d2;
+      border: 4px solid #ffd400;
       border-radius: 50%;
     }
 
@@ -264,92 +382,101 @@ import CursorCaneDemo from "../components/CursorCaneDemo.astro";
       content: "";
     }
 
-    .cursor-cane__feature h2,
-    .cursor-cane__success h2 {
+    .cursor-cane__feature h3,
+    .cursor-cane__shots h2,
+    .cursor-cane__details h2 {
       margin: 0;
       color: #f8fafc;
       font-size: 1.5rem;
       line-height: 1.3;
     }
 
-    .cursor-cane__feature p,
-    .cursor-cane__success p {
+    .cursor-cane__feature p {
       margin: 0.75rem 0 0;
       font-size: 1.125rem;
       line-height: 1.65;
       color: rgba(226, 232, 255, 0.9);
     }
 
-    .cursor-cane__signup {
-      margin-top: 2.5rem;
+    .cursor-cane__shots {
+      margin-top: 3rem;
+    }
+
+    .cursor-cane__shot-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .cursor-cane__shot-list figure {
+      margin: 0;
+    }
+
+    .cursor-cane__shot-list a {
+      display: block;
+      border-radius: 8px;
+    }
+
+    .cursor-cane__shot-list a:focus-visible {
+      outline: 3px solid #f8fafc;
+      outline-offset: 3px;
+    }
+
+    .cursor-cane__shot-list img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 8px;
+    }
+
+    .cursor-cane__details {
+      margin-top: 3rem;
       padding: 2rem;
       border: 1px solid rgba(148, 163, 209, 0.25);
       border-radius: 16px;
       background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.92));
     }
 
-    .cursor-cane__form-row {
-      display: flex;
-      gap: 0.75rem;
+    .cursor-cane__details ul {
+      margin: 1rem 0 1.75rem;
+      padding-left: 1.25rem;
     }
 
-    .cursor-cane__form-row input {
-      flex: 1;
-      min-width: 0;
-      min-height: 3.5rem;
-      padding: 0.75rem 1rem;
-      border: 2px solid #94a3b8;
-      border-radius: 8px;
-      background: #07090f;
-      color: #f8fafc;
-      font: inherit;
+    .cursor-cane__details li {
+      margin-top: 0.75rem;
       font-size: 1.125rem;
-    }
-
-    .cursor-cane__form-row input::placeholder {
-      color: #cbd5e1;
-      opacity: 1;
-    }
-
-    .cursor-cane__submit {
-      min-height: 3.5rem;
-      padding: 0.75rem 1.25rem;
-      border: 2px solid #e06000;
-      border-radius: 8px;
-      background: #e06000;
-      color: #111827;
-      font: inherit;
-      font-size: 1.125rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cursor-cane__submit:disabled {
-      cursor: wait;
-    }
-
-    .cursor-cane__submit:hover:not(:disabled) {
-      background: #f97316;
-      border-color: #f97316;
-    }
-
-    .cursor-cane__terms,
-    .cursor-cane__error,
-    .cursor-cane__success {
-      margin: 1rem 0 0;
-      font-size: 1.125rem;
-      line-height: 1.6;
+      line-height: 1.65;
       color: rgba(226, 232, 255, 0.9);
     }
 
-    .cursor-cane__error {
-      font-weight: 700;
-      color: #fecaca;
+    .cursor-cane__details strong {
+      color: #f8fafc;
     }
 
-    .cursor-cane__success {
-      border-left: 4px solid #e06000;
-      padding-left: 1rem;
+    .cursor-cane__details kbd {
+      padding: 0.05rem 0.4rem;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      background: #07090f;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .cursor-cane__help {
+      margin: 1.25rem 0 0;
+      font-size: 1.125rem;
+      color: rgba(226, 232, 255, 0.9);
+    }
+
+    @media (max-width: 860px) {
+      .cursor-cane__features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 640px) {
@@ -358,16 +485,13 @@ import CursorCaneDemo from "../components/CursorCaneDemo.astro";
         padding: 3rem 0 5.25rem;
       }
 
-      .cursor-cane__features {
+      .cursor-cane__features,
+      .cursor-cane__shot-list {
         grid-template-columns: 1fr;
       }
 
-      .cursor-cane__signup {
+      .cursor-cane__details {
         padding: 1.5rem 1.25rem;
-      }
-
-      .cursor-cane__form-row {
-        flex-direction: column;
       }
     }
 
@@ -382,16 +506,12 @@ import CursorCaneDemo from "../components/CursorCaneDemo.astro";
 
     @media (forced-colors: active) {
       .cursor-cane__feature,
-      .cursor-cane__form-row input,
-      .cursor-cane__submit,
-      .cursor-cane__success {
-        border-color: CanvasText;
-      }
-
+      .cursor-cane__store,
+      .cursor-cane__details,
       .cursor-cane__demo--button span,
       .cursor-cane__demo--cursor span,
-      .cursor-cane__feature,
-      .cursor-cane__signup {
+      .cursor-cane__video video,
+      .cursor-cane__shot-list img {
         border-color: CanvasText;
       }
     }
