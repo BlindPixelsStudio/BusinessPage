@@ -92,5 +92,18 @@
       "href": "/clear-skies",
       "label": "Learn about Clear Skies"
     }
+  },
+  {
+    "id": "rhythm-rocket",
+    "title": "Rhythm Rocket",
+    "icon": null,
+    "tagline": "Fly to the music. Every rock, gap and coin lands on the beat.",
+    "platform": "Game",
+    "status": "Coming soon",
+    "comingSoon": false,
+    "primary": {
+      "href": "/rhythm-rocket",
+      "label": "Learn about Rhythm Rocket"
+    }
   }
 ]

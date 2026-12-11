@@ -1,0 +1,106 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+const pageTitle = "Rhythm Rocket – Coming soon – Blind Pixels Studio";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta
+      name="description"
+      content="Rhythm Rocket is a tap-to-the-beat flying game where every rock, gap and coin lands on the beat. Coming soon from Blind Pixels Studio."
+    />
+  </head>
+
+  <body class="page">
+    <Nav />
+    <main id="main-content" class="detail layout" aria-labelledby="rhythm-rocket-heading" tabindex="-1">
+      <header class="detail__header">
+        <p class="detail__eyebrow">Game · Coming soon</p>
+        <h1 id="rhythm-rocket-heading">Rhythm Rocket</h1>
+        <p class="detail__lede">
+          Fly to the music. Every rock, gap and coin lands on the beat, so tapping in time keeps your
+          rocket flying.
+        </p>
+      </header>
+
+      <section class="detail__section">
+        <h2>What's inside</h2>
+        <ul>
+          <li>Levels to clear and earn stars on, plus boss songs.</li>
+          <li>More ways to play: Practice, Jam, Endless, and your own song.</li>
+          <li>Play with a friend: pass and play, or split screen.</li>
+          <li>Collect coins to unlock new flyers in the Hangar, and chase goals and badges.</li>
+          <li>High contrast and large text settings.</li>
+        </ul>
+      </section>
+
+      <section class="detail__section">
+        <h2>When can I play?</h2>
+        <p>
+          Rhythm Rocket is still being finished. If you'd like to hear when it's ready, or help test it,
+          <a href="/contact">get in touch</a>.
+        </p>
+      </section>
+    </main>
+    <Footer />
+  </body>
+
+  <style lang="css">
+    .layout {
+      width: min(960px, 100% - 3rem);
+      margin: 0 auto;
+      padding: 3.5rem 0 4rem;
+    }
+
+    .detail__header h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 4vw, 2.8rem);
+    }
+
+    .detail__eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      color: rgba(191, 219, 254, 0.8);
+      margin-bottom: 0.75rem;
+    }
+
+    .detail__lede {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: rgba(226, 232, 255, 0.86);
+    }
+
+    .detail__section {
+      margin-top: 2.5rem;
+    }
+
+    .detail__section h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.3rem;
+    }
+
+    .detail__section p,
+    .detail__section li {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(226, 232, 255, 0.9);
+    }
+
+    .detail__section li + li {
+      margin-top: 0.4rem;
+    }
+
+    .detail__section ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+  </style>
+</html>
