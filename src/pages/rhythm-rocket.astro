@@ -29,6 +29,17 @@ const pageTitle = "Rhythm Rocket – Coming soon – Blind Pixels Studio";
         </p>
       </header>
 
+      <figure class="detail__shot">
+        <img
+          src="/Assets/rhythm-rocket-gameplay.webp"
+          alt="Rhythm Rocket gameplay: a white rocket flies between stacks of asteroids while a row of numbered circles slides toward a white target ring, with the hint Tap on the beat."
+          width="800"
+          height="512"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
       <section class="detail__section">
         <h2>What's inside</h2>
         <ul>
@@ -76,6 +87,25 @@ const pageTitle = "Rhythm Rocket – Coming soon – Blind Pixels Studio";
       font-size: 1.05rem;
       line-height: 1.7;
       color: rgba(226, 232, 255, 0.86);
+    }
+
+    .detail__shot {
+      margin: 2rem 0 0;
+      max-width: 640px;
+    }
+
+    .detail__shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px;
+    }
+
+    @media (forced-colors: active) {
+      .detail__shot img {
+        border-color: CanvasText;
+      }
     }
 
     .detail__section {
