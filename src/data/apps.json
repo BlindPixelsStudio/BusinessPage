@@ -3,12 +3,12 @@
     "id": "cursor-cane",
     "title": "Cursor Cane",
     "icon": "/Assets/app-cursor-cane.png",
-    "tagline": "Never lose your mouse pointer. A bold ring follows your cursor and nearby buttons and links get outlined. 7-day free trial.",
+    "tagline": "Never lose your mouse pointer. A bold ring follows your cursor and nearby buttons and links get outlined. Windows available now; Mac version in development.",
     "platform": "Windows",
     "status": "New",
     "comingSoon": false,
     "primary": {
-      "href": "https://apps.microsoft.com/detail/9MSTGHKTFP1P",
+      "href": "https://apps.microsoft.com/store/detail/9MSTGHKTFP1P?cid=DevShareMCLPCB",
       "label": "Get it from Microsoft Store"
     },
     "tertiary": {
